@@ -1,6 +1,6 @@
 # Order Ledger
 
-A small, runnable data engineering project for Vinay Kumar Kosgi's portfolio. A Python loader ingests synthetic order snapshots into SQLite. It retains valid history, maintains the latest order state and records rejected inputs for inspection. All fixtures are synthetic and all amounts are USD cents.
+I built this project to study how retries and late snapshots affect order balances. A Python loader ingests synthetic order snapshots into SQLite. It retains valid history, maintains the latest order state and records rejected inputs for inspection. All fixtures are synthetic and all amounts are USD cents.
 
 ## Run locally
 
@@ -50,4 +50,4 @@ SELECT reason, payload FROM quarantine ORDER BY reason;
 
 `python export_demo.py` regenerates the empty, base, late and bad checkpoint databases in order and records their metrics in `export/reports.json`. The six regression tests cover retries, refunds, out-of-order arrival, identity collisions, invalid inputs and interrupted streams.
 
-Original implementation prepared with AI assistance for this portfolio. Distributed under the MIT license in `LICENSE`.
+I used AI assistance to build this implementation. Distributed under the MIT license in `LICENSE`.

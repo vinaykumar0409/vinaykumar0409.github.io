@@ -34,7 +34,7 @@ FROM github_events
 GROUP BY type
 ORDER BY events DESC;</code></pre>
     </section>
-  </main>
+<section class="case-block"><div><h2>Fixing a broken reload</h2><p class="body-copy">I found a mismatch between two adjacent stages. The transform writes <code>ids</code> and <code>types</code>. The loader tried to append those headers directly to a table with <code>id</code> and <code>type</code>, so loading could fail before the duplicate-handling code ran.</p></div><div><p>I mapped the fields explicitly and replaced the two insert paths with one transaction per CSV file. A duplicate event ID keeps its existing row. If an invalid ID appears halfway through the file, SQLite rolls back the whole batch.</p><p class="body-copy">My regression test loads a valid row followed by a malformed one, checks that zero rows remain, then runs the corrected file twice. The final table contains one event.</p><a class="inline" href="https://github.com/vinaykumar0409/Github-events/pull/1">Read my proposed fix and test</a></div></section></main>
   <footer class="frame"><span>Vinay Kumar Kosgi</span><a href="../">Portfolio</a><a href="../lab/">Order Ledger</a></footer>
   <script src="case.js"></script>
 </body></html>
