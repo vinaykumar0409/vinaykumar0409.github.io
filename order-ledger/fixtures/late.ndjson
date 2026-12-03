@@ -1,0 +1,2 @@
+{"event_id":"E-102","order_id":"OL-1042","revision":2,"occurred_at":"2026-11-12T08:12:00Z","state":"paid","amount_cents":7600,"currency":"USD"}
+{"event_id":"E-203","order_id":"OL-1043","revision":3,"occurred_at":"2026-11-12T08:24:00Z","state":"refunded","amount_cents":3750,"currency":"USD"}

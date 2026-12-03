@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Event Analytics | Vinay Kumar Kosgi</title>
+  <meta name="description" content="An inspectable case study of the GitHub events pipeline by Vinay Kumar Kosgi, with a SQLite snapshot of 90 public events.">
+  <link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <header class="frame masthead"><a class="wordmark" href="../"><span class="mark" aria-hidden="true">vk</span>Vinay Kosgi</a><nav aria-label="Portfolio navigation"><a href="../#work">Projects</a><a href="https://github.com/vinaykumar0409/Github-events">Repository</a></nav></header>
+  <main class="frame case">
+    <div class="case-intro"><p class="kicker"><i></i> Data engineering case study</p><h1>GitHub Event<br>Analytics<span>.</span></h1>
+      <p class="lead">GitHub’s public feed returns nested JSON and can show the same event twice. This Python pipeline keeps the raw responses, flattens the fields used for analysis, and gives each event one row in SQLite.</p>
+      <a class="inline" href="https://github.com/vinaykumar0409/Github-events/tree/18dd7ba632963bb29c492b7501f045ff64ed8084">Inspect this source revision</a>
+    </div>
+    <section class="case-block">
+      <div><p class="kicker"><i></i> Query result</p><h2>What’s in the feed?</h2><p class="body-copy">The repository’s May 30, 2026 database contains 90 events from 90 repositories. Pushes account for 80 of them. Pick a minute to compare the three observed groups.</p><p class="note">This is a saved sample of the public feed. Counts describe only the events captured in this database.</p></div>
+      <div class="panel"><div class="panel-title"><span>Event mix</span><small>30 May 2026 · UTC</small></div>
+        <label for="minute">Event minute</label><select id="minute"><option value="all">All captured events</option><option value="17:35">17:35 UTC</option><option value="18:56">18:56 UTC</option><option value="19:00">19:00 UTC</option></select>
+        <table><caption class="visually-hidden">Event counts from the selected time range</caption><thead><tr><th>Type</th><th>Events</th></tr></thead>
+        <tbody><tr><th>PushEvent</th><td><b class="n">80</b><span class="bar"><i></i></span></td></tr><tr><th>CreateEvent</th><td><b class="n">7</b><span class="bar"><i></i></span></td></tr><tr><th>DeleteEvent</th><td><b class="n">3</b><span class="bar"><i></i></span></td></tr></tbody></table><p class="result" aria-live="polite">90 captured events</p>
+      </div>
+    </section>
+    <section class="case-block"><div><h2>From API to SQL</h2><p class="body-copy">The raw files make it possible to inspect an input after transformation. The event ID ties each processed row back to the original payload. A primary key on that ID also protects the database when a batch is loaded again.</p></div>
+      <div class="files"><a href="https://github.com/vinaykumar0409/Github-events/blob/18dd7ba632963bb29c492b7501f045ff64ed8084/src/extract.py"><b>extract.py</b><span>Fetch the events feed and save timestamped JSON.</span></a>
+      <a href="https://github.com/vinaykumar0409/Github-events/blob/18dd7ba632963bb29c492b7501f045ff64ed8084/src/transform.py"><b>transform.py</b><span>Flatten actor and repository fields, then drop repeated IDs.</span></a>
+      <a href="https://github.com/vinaykumar0409/Github-events/blob/18dd7ba632963bb29c492b7501f045ff64ed8084/src/load.py"><b>load.py</b><span>Insert cleaned rows into the SQLite event table.</span></a>
+      <a href="https://github.com/vinaykumar0409/Github-events/blob/18dd7ba632963bb29c492b7501f045ff64ed8084/src/analytics.py"><b>analytics.py</b><span>Group events by repository, push actor, and day.</span></a></div>
+    </section>
+    <section class="case-block"><div><h2>Reproduce the counts</h2><p class="body-copy">Run this query against <a class="inline" href="https://github.com/vinaykumar0409/Github-events/blob/18dd7ba632963bb29c492b7501f045ff64ed8084/data/github_analytics.db">the committed SQLite database</a>. Switching to a minute above updates the filter here.</p></div>
+      <pre><code id="sql">SELECT type, COUNT(*) AS events
+FROM github_events
+GROUP BY type
+ORDER BY events DESC;</code></pre>
+    </section>
+  </main>
+  <footer class="frame"><span>Vinay Kumar Kosgi</span><a href="../">Portfolio</a><a href="../lab/">Order Ledger</a></footer>
+  <script src="case.js"></script>
+</body></html>

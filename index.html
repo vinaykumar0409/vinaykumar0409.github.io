@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122522">
+  <title>Vinay Kumar Kosgi | Data Engineer</title>
+  <meta name="description" content="Data engineering work by Vinay Kumar Kosgi. Explore production ELT experience at Accenture, an analysis of public GitHub events, and a runnable SQLite event pipeline.">
+  <link rel="canonical" href="https://vinaykumar0409.github.io/">
+  <meta property="og:title" content="Vinay Kumar Kosgi | Data Engineer">
+  <meta property="og:description" content="Production pipelines, open-source projects and an interactive SQL workbench.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://vinaykumar0409.github.io/assets/pipeline.webp">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="frame masthead">
+    <a class="wordmark" href="#top" aria-label="Vinay Kosgi home"><span class="mark" aria-hidden="true">vk</span>Vinay Kosgi</a>
+    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section class="frame hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="kicker"><i></i> Data engineer</p>
+        <h1 id="name">Vinay Kumar<br>Kosgi<span>.</span></h1>
+        <p class="lead">I build data pipelines and the tools that keep them running. At Accenture, that means incremental loads, faster table onboarding, and catching bad data before it reaches a report.</p>
+        <div class="actions"><a class="primary" href="#work">Explore projects</a><a class="inline" href="https://www.linkedin.com/in/vinay-kumar-kosgi/">LinkedIn</a></div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/pipeline.webp" width="1200" height="800" fetchpriority="high" alt="An illustration of many event streams entering a layered data store and leaving as ordered signals.">
+        <figcaption><span>Event flow</span><span>Ingest &nbsp;/&nbsp; Model &nbsp;/&nbsp; Serve</span></figcaption>
+      </figure>
+    </section>
+    <section aria-label="Highlights from production work" class="frame metrics">
+      <div><strong>30<span>+</span></strong><p>Tables in daily<br>incremental pipelines</p></div>
+      <div><strong>70<span>%</span></strong><p>Lower full-load<br>query costs</p></div>
+      <div><strong>&lt;2 <small>min</small></strong><p>Table onboarding<br>down from 3 hours</p></div>
+    </section>
+    <section id="work" class="frame section">
+      <div class="section-head"><h2>Selected projects</h2><a class="inline" href="https://github.com/vinaykumar0409">GitHub profile</a></div>
+      <div class="projects">
+        <article class="project">
+          <a class="project-art event-art" href="events/" aria-label="Explore the GitHub Event Analytics case study">
+            <div class="art-head"><span>github_events</span><span>SQLite snapshot</span></div>
+            <div class="event-display"><div class="event-count">90<small>events</small></div><div class="dotplot" aria-hidden="true"></div></div>
+            <div class="chart-key"><span><b></b> Push · 80</span><span><b></b> Create · 7</span><span><b></b> Delete · 3</span></div>
+          </a>
+          <p class="metadata">Python &nbsp;/&nbsp; pandas &nbsp;/&nbsp; SQLite</p><h3><a href="events/">GitHub Event Analytics</a></h3>
+          <p>From nested API responses to a queryable event history. Explore a real batch of GitHub activity and the code that turns it into rows.</p>
+          <a class="inline" href="events/">Read the case study</a>
+        </article>
+        <article class="project">
+          <a class="project-art ledger-art" href="lab/" aria-label="Open the Order Ledger SQL workbench">
+            <div class="art-head"><span>order_ledger</span><span>Replay study</span></div>
+            <div class="receipt"><div class="receipt-head">ORDER <b>OL–1043</b></div><div><span>Revision 02</span><b>Paid</b></div><div><span>Revision 03</span><b>Refunded</b></div></div>
+            <span class="art-corner" aria-hidden="true"></span>
+          </a>
+          <p class="metadata">Python &nbsp;/&nbsp; SQLite &nbsp;/&nbsp; WebAssembly</p><h3><a href="lab/">Order Ledger</a></h3>
+          <p>What happens when an order arrives twice, late, or with a conflicting ID? Query the actual pipeline outputs in a browser SQL workbench.</p>
+          <a class="inline" href="lab/">Open the SQL workbench</a>
+        </article>
+      </div>
+      <aside class="archive"><span>Also on GitHub</span><a href="https://github.com/vinaykumar0409/Anomaly-Detection">Network anomaly detection</a><span>A Keras autoencoder trained on normal network traffic.</span></aside>
+    </section>
+    <section id="experience" class="experience"><div class="frame experience-grid"><div><p class="kicker"><i></i> Production work</p><h2>Experience</h2></div>
+      <div><div class="job"><h3>Accenture</h3><span>Oct 2024 – present</span></div><p class="role">Data Engineer &amp; Backend Developer · Hyderabad, India</p>
+        <dl class="work-list"><div><dt>Incremental ELT</dt><dd>Designed daily incremental pipelines across 30+ tables. Reprocessing only the necessary data reduced full-load query costs by 70%.</dd></div>
+        <div><dt>Data quality</dt><dd>Checked row counts, duplicates and partition gaps across 100 GB+ datasets. Discrepancy detection fell from two hours to under three minutes.</dd></div>
+        <div><dt>Developer tooling</dt><dd>Built four FastAPI services for validation, configuration, job management and incident analysis. Eight engineers use them in their daily work.</dd></div></dl>
+      </div></div>
+    </section>
+    <section id="contact" class="frame contact"><div><p class="kicker"><i></i> Contact</p><h2>Get in touch<span>.</span></h2><p>For data engineering roles and project conversations, reach me on LinkedIn.</p></div>
+      <a class="primary" href="https://www.linkedin.com/in/vinay-kumar-kosgi/">Connect on LinkedIn</a>
+    </section>
+  </main>
+  <footer class="frame"><span>Vinay Kumar Kosgi</span><a href="https://github.com/vinaykumar0409">GitHub</a><a href="#top">Back to top</a></footer>
+  <script src="assets/plot.js"></script>
+</body></html>

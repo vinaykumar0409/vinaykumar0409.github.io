@@ -1,0 +1,148 @@
+{
+  "empty": {
+    "batch": {},
+    "state": {
+      "orders": 0,
+      "paid_orders": 0,
+      "paid_cents": 0,
+      "unique_events": 0,
+      "quarantine_entries": 0,
+      "current_orders": []
+    }
+  },
+  "base": {
+    "batch": {
+      "deliveries": 6,
+      "applied": 5,
+      "history_only": 0,
+      "duplicate": 1,
+      "quarantined": 0
+    },
+    "state": {
+      "orders": 3,
+      "paid_orders": 2,
+      "paid_cents": 11750,
+      "unique_events": 5,
+      "quarantine_entries": 0,
+      "current_orders": [
+        {
+          "order_id": "OL-1042",
+          "revision": 3,
+          "state": "paid",
+          "amount_cents": 8000,
+          "currency": "USD",
+          "event_id": "E-103",
+          "occurred_at": "2026-11-12T08:15:00Z"
+        },
+        {
+          "order_id": "OL-1043",
+          "revision": 2,
+          "state": "paid",
+          "amount_cents": 3750,
+          "currency": "USD",
+          "event_id": "E-202",
+          "occurred_at": "2026-11-12T08:17:00Z"
+        },
+        {
+          "order_id": "OL-1044",
+          "revision": 2,
+          "state": "placed",
+          "amount_cents": 3100,
+          "currency": "USD",
+          "event_id": "E-302",
+          "occurred_at": "2026-11-12T08:21:00Z"
+        }
+      ]
+    }
+  },
+  "late": {
+    "batch": {
+      "deliveries": 2,
+      "applied": 1,
+      "history_only": 1,
+      "duplicate": 0,
+      "quarantined": 0
+    },
+    "state": {
+      "orders": 3,
+      "paid_orders": 1,
+      "paid_cents": 8000,
+      "unique_events": 7,
+      "quarantine_entries": 0,
+      "current_orders": [
+        {
+          "order_id": "OL-1042",
+          "revision": 3,
+          "state": "paid",
+          "amount_cents": 8000,
+          "currency": "USD",
+          "event_id": "E-103",
+          "occurred_at": "2026-11-12T08:15:00Z"
+        },
+        {
+          "order_id": "OL-1043",
+          "revision": 3,
+          "state": "refunded",
+          "amount_cents": 3750,
+          "currency": "USD",
+          "event_id": "E-203",
+          "occurred_at": "2026-11-12T08:24:00Z"
+        },
+        {
+          "order_id": "OL-1044",
+          "revision": 2,
+          "state": "placed",
+          "amount_cents": 3100,
+          "currency": "USD",
+          "event_id": "E-302",
+          "occurred_at": "2026-11-12T08:21:00Z"
+        }
+      ]
+    }
+  },
+  "bad": {
+    "batch": {
+      "deliveries": 2,
+      "applied": 0,
+      "history_only": 0,
+      "duplicate": 0,
+      "quarantined": 2
+    },
+    "state": {
+      "orders": 3,
+      "paid_orders": 1,
+      "paid_cents": 8000,
+      "unique_events": 7,
+      "quarantine_entries": 2,
+      "current_orders": [
+        {
+          "order_id": "OL-1042",
+          "revision": 3,
+          "state": "paid",
+          "amount_cents": 8000,
+          "currency": "USD",
+          "event_id": "E-103",
+          "occurred_at": "2026-11-12T08:15:00Z"
+        },
+        {
+          "order_id": "OL-1043",
+          "revision": 3,
+          "state": "refunded",
+          "amount_cents": 3750,
+          "currency": "USD",
+          "event_id": "E-203",
+          "occurred_at": "2026-11-12T08:24:00Z"
+        },
+        {
+          "order_id": "OL-1044",
+          "revision": 2,
+          "state": "placed",
+          "amount_cents": 3100,
+          "currency": "USD",
+          "event_id": "E-302",
+          "occurred_at": "2026-11-12T08:21:00Z"
+        }
+      ]
+    }
+  }
+}

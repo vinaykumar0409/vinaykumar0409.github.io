@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122522">
+  <title>Order Ledger · Vinay Kumar Kosgi</title>
+  <meta name="description" content="Inspect how a SQLite order pipeline handles retries, late arrivals and invalid data. Run read-only SQL on the pipeline's actual checkpoints.">
+  <link rel="stylesheet" href="./lab.css">
+  <script defer src="./lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to query workbench</a>
+  <header class="top">
+    <a class="identity" href="../"><b>VK<span>.</span></b> <span>Vinay Kumar Kosgi</span></a>
+    <a class="return" href="../">Portfolio</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div><p class="label">Data engineering / interactive lab</p><h1>Order Ledger<span>.</span></h1></div>
+      <p>Follow an order from its first event to a late refund. Explore three checkpoints from a working Python pipeline, then query the SQLite data yourself.</p>
+    </div>
+    <section class="scenario" aria-labelledby="checkpoint-title">
+      <div class="scenario-head"><h2 id="checkpoint-title">Choose a checkpoint</h2>
+        <div class="choices" role="group" aria-label="Data checkpoint">
+          <button data-stage="base" aria-pressed="true">Initial batch</button>
+          <button data-stage="late" aria-pressed="false">Late arrivals</button>
+          <button data-stage="bad" aria-pressed="false">Invalid records</button>
+        </div>
+      </div>
+      <p id="explanation">Six deliveries produce five unique events. One exact retry is ignored, and two paid orders total $117.50.</p>
+      <dl class="metrics"><div><dt>Current orders</dt><dd id="orders">…</dd></div><div><dt>Paid balance</dt><dd id="balance">…</dd></div><div><dt>Events stored</dt><dd id="events">…</dd></div><div><dt>Quarantined</dt><dd id="rejected">…</dd></div></dl>
+    </section>
+    <section id="workbench" aria-labelledby="workbench-title">
+      <div class="bench-heading"><div><p class="label">SQLite / read only</p><h2 id="workbench-title">Query workbench</h2></div><a class="source" href="https://github.com/vinaykumar0409/vinaykumar0409.github.io/tree/main/order-ledger">Project source</a></div>
+      <div class="terminal">
+        <div class="query-head"><span class="label">Explore a table</span><div class="presets" role="group" aria-label="Example queries"><button data-view="orders" aria-pressed="true">Current orders</button><button data-view="history" aria-pressed="false">Event history</button><button data-view="quarantine" aria-pressed="false">Quarantine</button></div></div>
+        <div class="editor"><label class="label" for="sql">SQL editor</label><textarea id="sql" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT order_id, revision, state, amount_cents
+FROM current_orders
+ORDER BY order_id;</textarea><div class="commands"><span>Amounts are stored in USD cents.</span><div><button class="reset" id="reset">Reset query</button><button class="run" id="run">Run SQL</button></div></div></div>
+        <div class="result-head"><h3>Results</h3><span id="status" role="status" aria-live="polite">Loading SQLite…</span></div><div id="results" class="results" role="region" aria-label="SQL query results" tabindex="0"></div>
+      </div>
+      <noscript><p>Enable JavaScript to run SQLite in your browser. You can also run the Python project locally from the project source.</p></noscript>
+    </section>
+  </main>
+  <footer><a href="../">Vinay Kumar Kosgi · Portfolio</a><span>Python / SQLite</span></footer>
+</body>
+</html>
