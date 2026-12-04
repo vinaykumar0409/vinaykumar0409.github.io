@@ -14,22 +14,26 @@ jobs:
       matrix:
         include:
           - repo: aws-sdk-pandas
+            base: f09fdc2eea36be3de19e48bbea336e6790e6051a
             revision: 7dabca2d7af73729c1a151089142826abb36c112
             dependencies: "-e ."
             test_args: "--noconftest tests/unit/test_mixed_partition_paths.py"
             source: awswrangler/s3/_read.py
           - repo: chispa
+            base: dfa0dd5014b215471339a73e9d40e70f409124a8
             revision: 72fb5d7aad24f2809937f65fb8157660e793c141
             dependencies: "-e . pyspark==3.5.8"
             test_args: " tests/test_literal_column_names.py"
             source: chispa/dataframe_comparer.py
           - repo: tap-github
+            base: 525d29e8ca96c106c18c8da9ae65a86a7e2efeec
             revision: 15c42bb3e99146779f96909519329d52018954ad
-            dependencies: "requests beautifulsoup4"
+            dependencies: "-e . beautifulsoup4"
             test_args: "--noconftest tests/test_dependents_pagination.py"
             source: tap_github/scraping.py
           - repo: astronomer-cosmos
-            revision: 8698fb9a5419557b111f119a53124ad660dde871
+            base: 492c225a688d6d4d73eefdb102a00c47ed8338e6
+            revision: 0f56da8925fbc2c571f1c20e51e058fcc70a5fe0
             dependencies: "-e . apache-airflow==2.11.0"
             test_args: "--noconftest -k 'explicit_fqn_selects_manifest_models or fqn_graph_selection_and_exclusion' tests/dbt/test_selector.py"
             source: cosmos/dbt/selector.py
@@ -38,7 +42,7 @@ jobs:
         with:
           repository: vinaykumar0409/${{ matrix.repo }}
           ref: ${{ matrix.revision }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -56,7 +60,7 @@ jobs:
         env:
           SPARK_LOCAL_IP: 127.0.0.1
         run: |
-          git show HEAD^:${{ matrix.source }} > ${{ matrix.source }}
+          git show ${{ matrix.base }}:${{ matrix.source }} > ${{ matrix.source }}
           set +e
           python -m pytest -c /dev/null -q ${{ matrix.test_args }}
           baseline=$?
