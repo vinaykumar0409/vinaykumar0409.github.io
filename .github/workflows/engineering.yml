@@ -28,7 +28,7 @@ jobs:
           - repo: tap-github
             base: 525d29e8ca96c106c18c8da9ae65a86a7e2efeec
             revision: 15c42bb3e99146779f96909519329d52018954ad
-            dependencies: "-e . beautifulsoup4"
+            dependencies: "requests beautifulsoup4 requests-cache"
             test_args: "--noconftest tests/test_dependents_pagination.py"
             source: tap_github/scraping.py
           - repo: astronomer-cosmos
