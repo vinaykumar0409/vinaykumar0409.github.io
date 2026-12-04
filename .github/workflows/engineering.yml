@@ -1,0 +1,66 @@
+name: Engineering regressions
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/engineering.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: aws-sdk-pandas
+            revision: 7dabca2d7af73729c1a151089142826abb36c112
+            dependencies: "-e ."
+            test_args: "--noconftest tests/unit/test_mixed_partition_paths.py"
+            source: awswrangler/s3/_read.py
+          - repo: chispa
+            revision: 72fb5d7aad24f2809937f65fb8157660e793c141
+            dependencies: "-e . pyspark==3.5.8"
+            test_args: " tests/test_literal_column_names.py"
+            source: chispa/dataframe_comparer.py
+          - repo: tap-github
+            revision: 15c42bb3e99146779f96909519329d52018954ad
+            dependencies: "requests beautifulsoup4"
+            test_args: "--noconftest tests/test_dependents_pagination.py"
+            source: tap_github/scraping.py
+          - repo: astronomer-cosmos
+            revision: 8698fb9a5419557b111f119a53124ad660dde871
+            dependencies: "-e . apache-airflow==2.11.0"
+            test_args: "--noconftest -k 'explicit_fqn_selects_manifest_models or fqn_graph_selection_and_exclusion' tests/dbt/test_selector.py"
+            source: cosmos/dbt/selector.py
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: vinaykumar0409/${{ matrix.repo }}
+          ref: ${{ matrix.revision }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        if: matrix.repo == 'chispa'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install test runtime
+        run: |
+          python -m pip install uv
+          uv pip install --system pytest ${{ matrix.dependencies }}
+      - name: Reproduce on upstream, verify on fork
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+        run: |
+          git show HEAD^:${{ matrix.source }} > ${{ matrix.source }}
+          set +e
+          python -m pytest -c /dev/null -q ${{ matrix.test_args }}
+          baseline=$?
+          set -e
+          test "$baseline" -eq 1
+          git restore ${{ matrix.source }}
+          python -m pytest -c /dev/null -q ${{ matrix.test_args }}
